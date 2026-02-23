@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abduxalidov Abdulloh - Developer & Dizayner</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background-color: #0A0A0A;
+        color: #FAFAFA;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 40px 16px 60px;
+    }
+
+    /* Hero Section */
+    .hero {
+        text-align: center;
+        padding: 32px 0 24px;
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    .avatar-ring {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 2px solid #E8C547;
+        padding: 3px;
+        margin: 0 auto 20px;
+        display: inline-block;
+    }
+
+    .avatar-ring img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        margin-bottom: 4px;
+    }
+
+    .hero .title {
+        font-size: 15px;
+        color: #E8C547;
+        font-weight: 500;
+        margin-bottom: 10px;
+    }
+
+    .location {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        font-size: 13px;
+        color: #A0A0A0;
+    }
+
+    .location i {
+        color: #E8C547;
+        font-size: 14px;
+    }
+
+    /* About Section */
+    .about {
+        padding: 20px;
+        margin: 0 0 0;
+        background-color: #141414;
+        border-radius: 16px;
+        border: 1px solid #2A2A2A;
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .icon-box {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background-color: rgba(232, 197, 71, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .icon-box i {
+        color: #E8C547;
+        font-size: 14px;
+    }
+
+    .section-title {
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .about p {
+        font-size: 14px;
+        line-height: 22px;
+        color: #A0A0A0;
+    }
+
+    /* Services Section */
+    .services {
+        margin-top: 20px;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .service-card {
+        background-color: #141414;
+        border-radius: 16px;
+        padding: 16px;
+        border: 1px solid #2A2A2A;
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+
+    .service-card:hover {
+        background-color: #1E1E1E;
+        transform: translateY(-2px);
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 14px;
+    }
+
+    .card-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background-color: rgba(232, 197, 71, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .card-icon i {
+        color: #E8C547;
+        font-size: 18px;
+    }
+
+    .price-badge {
+        background-color: rgba(232, 197, 71, 0.12);
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #E8C547;
+    }
+
+    .service-card h3 {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .service-card p {
+        font-size: 12px;
+        line-height: 18px;
+        color: #6B6B6B;
+    }
+
+    /* Social Section */
+    .social {
+        margin-top: 20px;
+    }
+
+    .social-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+  .social-card {
+        display: flex;
+        align-items: center;
+        background-color: #141414;
+        border-radius: 14px;
+        padding: 14px;
+        border: 1px solid #2A2A2A;
+        text-decoration: none;
+        color: inherit;
+        transition: all 0.2s ease;
+    }
+
+    .social-card:hover {
+        background-color: #1E1E1E;
+        transform: translateX(4px);
+    }
+
+    .social-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .social-icon i {
+        font-size: 18px;
+    }
+
+    .social-content {
+        flex: 1;
+        margin-left: 12px;
+    }
+
+    .social-content .platform {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 2px;
+    }
+
+    .social-content .username {
+        font-size: 13px;
+        color: #A0A0A0;
+    }
+
+    .social-card .external {
+        color: #6B6B6B;
+        font-size: 14px;
+    }
+
+    /* Footer */
+    .footer {
+        text-align: center;
+        margin-top: 40px;
+        padding-bottom: 16px;
+    }
+
+    .footer-dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background-color: #E8C547;
+        margin: 0 auto 8px;
+    }
+
+    .footer p {
+        font-size: 12px;
+        color: #6B6B6B;
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .about { animation: slideUp 0.6s ease-out 0.2s both; }
+    .services { animation: slideUp 0.6s ease-out 0.4s both; }
+    .social { animation: slideUp 0.6s ease-out 0.6s both; }
+</style>
+</head>
+<body>
+<div class="container">
+    <!-- Hero -->
+    <div class="hero">
+        <div class="avatar-ring">
+            <img src="https://r2-pub.rork.com/attachments/of5ppxy2pl1jjleevqol6" alt="Abduxalidov Abdulloh">
+        </div>
+        <h1>Abduxalidov Abdulloh</h1>
+        <p class="title">Developer, SMM, Web-sahifa yaratuvchi, Dizayner</p>
+        <div class="location">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Farg'ona viloyati, O'zbekiston</span>
+        </div>
+    </div>
+
+    <!-- About -->
+    <div class="about">
+        <div class="section-header">
+            <div class="icon-box">
+                <i class="fas fa-user"></i>
+            </div>
+            <span class="section-title">Men haqimda</span>
+        </div>
+        <p>Men zamonaviy texnologiyalar va AI (Artifical Intelligent) orqali kreativ brendlar uchun web-sahifalar yarataman. 3+ yillik tajriba bilan mijozlarga o'z g'oyalarini hayotga tatbiq etishda yordam beraman.</p>
+    </div>
+
+    <!-- Services -->
+    <div class="services">
+        <div class="section-header" style="padding: 0 4px;">
+            <div class="icon-box">
+                <i class="fas fa-briefcase"></i>
+            </div>
+            <span class="section-title">Xizmatlar</span>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-desktop"></i></div>
+                    <span class="price-badge">$150</span>
+                </div>
+                <h3>Web Dizayn</h3>
+                <p>Zamonaviy va responsiv web saytlar yaratish. UI/UX dizayn va prototiplash.</p>
+            </div>
+            <div class="service-card">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-mobile-alt"></i></div>
+
+                  <span class="price-badge">$350</span>
+                </div>
+                <h3>Mobil Ilova</h3>
+                <p>iOS va Android uchun cross-platform mobil ilovalar ishlab chiqish.</p>
+            </div>
+            <div class="service-card">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-palette"></i></div>
+                    <span class="price-badge">$100</span>
+                </div>
+                <h3>Brending</h3>
+                <p>Logo dizayn, brend identifikatsiya va vizual strategiya yaratish.</p>
+            </div>
+            <div class="service-card">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-bullhorn"></i></div>
+                    <span class="price-badge">$150</span>
+                </div>
+                <h3>SMM Xizmati</h3>
+                <p>Ijtimoiy tarmoqlarda kontent yaratish, strategiya va reklama boshqaruvi.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Social -->
+    <div class="social">
+        <div class="section-header" style="padding: 0 4px;">
+            <div class="icon-box">
+                <i class="fas fa-share-alt"></i>
+            </div>
+            <span class="section-title">Ijtimoiy tarmoqlar</span>
+        </div>
+        <div class="social-list">
+            <a href="https://instagram.com/abduxalidov" target="_blank" class="social-card">
+                <div class="social-icon" style="background-color: rgba(228, 64, 95, 0.1);">
+                    <i class="fab fa-instagram" style="color: #E4405F;"></i>
+                </div>
+                <div class="social-content">
+                    <div class="platform">Instagram</div>
+                    <div class="username">@abduxalidov</div>
+                </div>
+                <i class="fas fa-external-link-alt external"></i>
+            </a>
+            <a href="https://t.me/abduxalidov" target="_blank" class="social-card">
+                <div class="social-icon" style="background-color: rgba(0, 136, 204, 0.1);">
+                    <i class="fab fa-telegram-plane" style="color: #0088CC;"></i>
+                </div>
+                <div class="social-content">
+                    <div class="platform">Telegram</div>
+                    <div class="username">@abduxalidov</div>
+                </div>
+                <i class="fas fa-external-link-alt external"></i>
+            </a>
+            <a href="tel:+998701292010" class="social-card">
+                <div class="social-icon" style="background-color: rgba(37, 211, 102, 0.1);">
+                    <i class="fas fa-phone" style="color: #25D366;"></i>
+                </div>
+                <div class="social-content">
+                    <div class="platform">Telefon</div>
+                    <div class="username">+998 70 129 2010</div>
+                </div>
+                <i class="fas fa-external-link-alt external"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-dot"></div>
+        <p>Barcha huquqlar himoyalangan</p>
+    </div>
+</div>
+</body>
+</html>
